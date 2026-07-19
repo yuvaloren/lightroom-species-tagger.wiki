@@ -21,8 +21,10 @@ You must have **Google Chrome** and **Adobe Lightroom Classic** installed.
 To uninstall: **Windows** — Settings ▸ Apps ▸ Species Tagger; **macOS** —
 **File ▸ Plug-in Manager ▸ Species Tagger ▸ Uninstall Species Tagger…** (or
 delete `~/Library/Application Support/Adobe/Lightroom/Modules/SpeciesTagger.lrplugin`).
-If the plug-in ever shows as **disabled** after an install (only happens when an
-older copy existed on the machine), enable it once in File ▸ Plug-in Manager.
+An install always leaves the plug-in **enabled** — the installers clear any
+disabled state Lightroom remembered from an older copy at the same location.
+(The one exception: if Lightroom was running during the install, it may write
+the old state back when it quits — quit Lightroom and run the installer again.)
 
 ### The manual way — zip + Plug-in Manager
 
@@ -32,8 +34,9 @@ older copy existed on the machine), enable it once in File ▸ Plug-in Manager.
    *and* Intel) or `SpeciesTagger-<version>-win.zip` (Windows).
    (`SpeciesTagger-<version>-all.zip` carries both OSes in one — it's the package
    single-download channels like Adobe Exchange use; you don't need it.)
-   Every zip is **self-contained** — it ships its own Node runtime *and* the Lens
-   helper's dependencies, so there's no Node to install and nothing to `npm install`.
+   Every zip is **self-contained** — recognition is driven by a small native
+   helper (~6 MB) bundled inside; there is no runtime to install and nothing to
+   configure. You supply only Google Chrome.
 2. Unzip it:
    - **macOS:** double-click the zip — you get the `SpeciesTagger.lrplugin` folder.
    - **Windows:** right-click ▸ **Extract All** — Windows wraps the result in a
@@ -43,7 +46,7 @@ older copy existed on the machine), enable it once in File ▸ Plug-in Manager.
    `SpeciesTagger.lrplugin` folder.
 4. The first time you run it, a short **welcome** lists every setting and where to
    find it. Open **Plug-in Manager ▸ Species Tagger** any time to adjust them.
-5. Select photos in the Library, then **Library ▸ Plug-in Extras ▸ Identify and
+5. Select photos in the Library, then **File ▸ Plug-in Extras ▸ Identify and
    Tag Species**.
 
 > Google gates the Lens endpoint on the **network you run from** — use a normal home

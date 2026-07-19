@@ -15,6 +15,11 @@ with a small **Species Tagger** bar across the bottom. Then:
 
 Press **Skip** to leave a photo untagged.
 
+Bursts are grouped automatically: the bar shows **"Burst m of n — k photos"** and your
+Tag or Skip applies to every frame in the group (one Undo in Lightroom restores the
+whole group). Turn grouping off, or widen the allowed gap between frames, in the
+settings.
+
 
 ---
 *This page is generated from the repo README — edit there, not here.*

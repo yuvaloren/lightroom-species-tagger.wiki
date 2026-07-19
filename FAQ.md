@@ -8,9 +8,9 @@ species; the plugin then turns your pick into canonical names via GBIF.
 ### Does it cost money? Do I need an API key?
 No money, and **no API key for anything**. Google Lens is keyless and GBIF (the taxonomy)
 is free and keyless. You only need **Google Chrome** installed, because the plugin opens
-Lens in your real Chrome. The released bundle is self-contained — it ships its own Node
-runtime and the Lens helper's dependencies, so there's no Node to install and nothing to
-`npm install`.
+Lens in your real Chrome. The released bundle is self-contained — recognition is
+driven by a small native helper (~6 MB) bundled inside; there is nothing to install
+beyond Chrome.
 
 ### How accurate is it?
 It's as accurate as the name **you** pick. The plugin doesn't guess — it shows you
@@ -20,8 +20,8 @@ accepted Latin name, preferred common name, and classification. Run it from a no
 tag is simply left untouched.
 
 ### Does it run on Windows?
-Yes — **macOS and Windows** are both supported. The Lens helper locates Chrome and
-Node on each automatically.
+Yes — **macOS and Windows** are both supported (x64 and ARM64 on both). The Lens
+helper locates your installed Chrome automatically.
 
 ### Can I add keywords to the search?
 Yes — use **Google's own search box** on the Lens page to add words (`juvenile`, `reef`) or
@@ -29,9 +29,9 @@ crop, then highlight the species and press Tag. (The plugin doesn't add a keywor
 its own.)
 
 ### Can I correct a wrong pick without re-shooting?
-Yes — nothing is read until you press Tag, so if you tagged the wrong thing, just highlight
-the right name and press Tag again. To remove an incorrect keyword, delete it from
-Lightroom's Keyword List.
+Yes — pressing Tag finishes that photo, so to fix a wrong pick, re-run the plugin on that
+photo and highlight the right name this time. To remove the incorrect keyword, delete it
+from Lightroom's Keyword List panel.
 
 ### How does it decide which species to tag?
 It doesn't — **you** do. It reads only the text you highlight and hands that one string to
@@ -52,11 +52,9 @@ Common names are searchable and human-friendly; Latin names are unambiguous and 
 across languages and regions. Storing both makes your catalog findable now and correct
 later.
 
-### Can I tag two animals in one photo?
-Yes — highlight one, press Tag, then highlight the other and press Tag again before moving
-on. Both keywords are applied to the photo.
-
 ### How do I know a change didn't break it?
-`just check` runs luacheck + the offline unit tests + the build, and `just lens-test`
-drives the real Lens helper against a fake Google. CI runs them on every push. The live
-browser flow itself is verified by hand in Lightroom (it can't be exercised offline).
+`just check` runs lint + the offline unit tests + the burst-accuracy gate + the build +
+the packaging guards, and `just helper-itest` drives the real Lens helper against a fake
+Google (`just lens-live` is the opt-in smoke test against the real Google). CI runs the
+gate on every push. The live browser flow itself is verified by hand in Lightroom (it
+can't be exercised offline).
