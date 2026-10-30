@@ -14,7 +14,7 @@ keywords to the photo.
 | [![Download for Windows](https://img.shields.io/badge/%E2%AC%87%EF%B8%8F%20Download%20for%20Windows-Installer%20(.exe)-blue?style=for-the-badge)](https://github.com/yuvaloren/lightroom-species-tagger/releases/latest/download/SpeciesTagger-win-setup.exe) | Windows 10/11 (x64 and ARM) |
 
 <!-- The line below is stamped by build/sync-wiki.sh from the latest release tag. -->
-Latest version: **0.4.0**, released 2026-07-19 — see the
+Latest version: **0.4.1**, released 2026-10-29 — see the
 [changelog](https://github.com/yuvaloren/lightroom-species-tagger/blob/main/CHANGELOG.md)
 for what's new.
 
